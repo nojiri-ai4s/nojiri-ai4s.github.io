@@ -1,0 +1,28 @@
+[
+  {
+    "date": "2026-11-13",
+    "title": "CoLLM: AI engineering toolbox for end-to-end deep learning in collider analyses",
+    "authors": "W. Esmail, A. Hammad, M. Nojiri",
+    "members": [
+      "hammad",
+      "nojiri"
+    ],
+    "venue": "SchiPost Physics Codebases",
+    "arxiv": "https://arxiv.org/abs/2602.06496",
+    "doi": "",
+    "url": ""
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Articulating Assumptions in AI-Generated Scientific Analyses through Task Decomposition",
+    "authors": "Ahmed Hammad, Mihoko Nojiri",
+    "members": [
+      "hammad",
+      "nojiri"
+    ],
+    "venue": "Mach. Learn.: Sci. Technol. 7 065030",
+    "arxiv": "https://arxiv.org/abs/2607.05762",
+    "doi": "https://doi.org/10.1088/2632-2153/aec5b9",
+    "url": ""
+  }
+]

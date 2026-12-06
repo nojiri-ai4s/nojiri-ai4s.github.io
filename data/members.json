@@ -1,0 +1,146 @@
+[
+  {
+    "id": "nojiri",
+    "name": {
+      "ja": "野尻美保子",
+      "en": "Mihoko Nojiri"
+    },
+    "affiliation": {
+      "ja": "高エネルギー加速器研究機構",
+      "en": "KEK"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  {
+    "id": "koga",
+    "name": {
+      "ja": "古賀 太一朗",
+      "en": "Taichiro Koga"
+    },
+    "affiliation": {
+      "ja": "高エネルギー加速器研究機構",
+      "en": "KEK"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  {
+    "id": "kishimoto",
+    "name": {
+      "ja": "岸本 巴",
+      "en": "Tomoe Kishimoto"
+    },
+    "affiliation": {
+      "ja": "高エネルギー加速器研究機構",
+      "en": "KEK"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  {
+    "id": "sakaki",
+    "name": {
+      "ja": "坂木 泰仁",
+      "en": "Yasuhito Sakaki"
+    },
+    "affiliation": {
+      "ja": "高エネルギー加速器研究機構",
+      "en": "KEK"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  {
+    "id": "hara",
+    "name": {
+      "ja": "原 康二",
+      "en": "Koji, Hara"
+    },
+    "affiliation": {
+      "ja": "高エネルギー加速器研究機構",
+      "en": "KEK"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  {
+    "id": "kaneko",
+    "name": {
+      "ja": "金児 隆志",
+      "en": "Takashi Kankeo"
+    },
+    "affiliation": {
+      "ja": "高エネルギー加速器研究機構",
+      "en": "KEK"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  {
+    "id": "takeichi",
+    "name": {
+      "ja": "武市 泰男",
+      "en": "Yasuo Takeichi"
+    },
+    "affiliation": {
+      "ja": "高エネルギー加速器研究機構",
+      "en": "KEK"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  {
+    "id": "sourav",
+    "name": {
+      "ja": "Sourav Deay",
+      "en": "Sourav Dey"
+    },
+    "affiliation": {
+      "ja": "名古屋大学 KMI",
+      "en": "KMI, Nagoya"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  {
+    "id": "hammad",
+    "name": {
+      "ja": "Ahmed Hammad",
+      "en": "Ahmed Hammad"
+    },
+    "affiliation": {
+      "ja": "KIAS(韓国）",
+      "en": "KIAS,Korea"
+    },
+    "bio": {
+      "ja": "",
+      "en": ""
+    },
+    "url": ""
+  }
+]
