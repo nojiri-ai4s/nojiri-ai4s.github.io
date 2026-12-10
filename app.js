@@ -19,7 +19,41 @@ function newsSection(){
  return `<section class="announcements"><h2>${lang==='ja'?'お知らせ':'Announcements'}</h2>${items.map(x=>`<article class="entry"><div class="meta">${esc(x.date||'')}</div><h3>${esc(local(x.title))}</h3><p>${esc(local(x.description))}</p><div class="links">${newsPath(x)?`<a href="#announcement/${newsPath(x).split('/')[1]}">${lang==='ja'?'詳細を読む':'Read more'}</a>`:''}${link(x.url,lang==='ja'?'外部リンク':'External link')}</div></article>`).join('')}</section>`;
 }
 function announcementFor(r){return activeNews().find(x=>newsPath(x)==='announcements/'+r.slice(13)+'/');}
-function render(){if(!db)return;document.documentElement.lang=lang;document.querySelector('#language').textContent=lang==='ja'?'English':'日本語';const r=route();document.querySelector('#nav').innerHTML=['home','members','publications','talks'].map(k=>`<a href="#${k}" class="${r===k||(k==='members'&&r.startsWith('member/'))?'active':''}">${t(k)}</a>`).join('');let html;if(r==='home'){html=`<section class="hero"><div class="eyebrow">RESEARCH · AI4S</div><h1>${esc(local(db.site.title))}</h1><p>${esc(local(db.site.description))}</p></section>${newsSection()}<h2>${t('members')}</h2>${tiles()}${section(t('recentP'),'publications',sorted(db.publications).slice(0,5))}${section(t('recentT'),'talks',sorted(db.talks).slice(0,5))}`}else if(r==='members'){html=`<h1>${t('members')}</h1>${tiles()}`}else if(r.startsWith('member/')){const m=db.members.find(x=>x.id===r.slice(7));html=m?`<a href="#members">← ${t('back')}</a><div class="profile-photo">${photo(m)}</div><h1>${esc(local(m.name))}</h1><p class="meta">${esc(local(m.affiliation))}</p><p class="profile">${esc(local(m.bio))}</p>${link(m.url,t('profile'))}<section id="member-markdown" class="member-markdown" hidden></section><h2>${t('publications')}</h2>${entries(db.publications.filter(x=>x.members.includes(m.id)),'publications')}<h2>${t('talks')}</h2>${entries(db.talks.filter(x=>x.members.includes(m.id)),'talks')}`:`<p>${t('empty')}</p>`}else if(r.startsWith('announcement/')){const a=announcementFor(r);html=a?`<a href="#home">← ${t('home')}</a><h1>${esc(local(a.title))}</h1><p class="meta">${esc(a.date||'')}</p><section id="announcement-markdown" class="member-markdown" hidden></section>${link(a.url,lang==='ja'?'外部リンク':'External link')}`:`<a href="#home">← ${t('home')}</a><p>${lang==='ja'?'掲載中のお知らせはありません。':'This announcement is not currently available.'}</p>`}else if(['publications','talks'].includes(r)){html=listing(r)}else{html=`<a href="#home">${t('home')}</a>`}document.querySelector('#main').innerHTML=html;if(r.startsWith('member/')){const m=db.members.find(x=>x.id===r.slice(7));if(m)loadMemberMarkdown(m.id,lang,document.querySelector('#member-markdown'));}if(r.startsWith('announcement/')){const a=announcementFor(r);if(a)loadAnnouncementMarkdown(newsPath(a),lang,document.querySelector('#announcement-markdown'));}if(['publications','talks'].includes(r)){const update=()=>{const y=document.querySelector('#year').value,p=document.querySelector('#person').value;document.querySelector('#results').innerHTML=entries(db[r].filter(x=>(!y||x.date.startsWith(y))&&(!p||x.members.includes(p))),r)};document.querySelector('#year').onchange=update;document.querySelector('#person').onchange=update}}
+function homeTalkSections() {
+  const now = new Date();
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth()+1).padStart(2,'0'),
+    String(now.getDate()).padStart(2,'0')
+  ].join('-');
+
+  const upcoming = db.talks
+    .filter(x => x.date >= today)
+    .sort((a,b) => a.date.localeCompare(b.date));
+
+  const recent = sorted(
+    db.talks.filter(x => x.date < today)
+  ).slice(0,5);
+
+  const title = lang === 'ja'
+    ? '今後の講演予定' : 'Upcoming talks';
+
+  const empty = lang === 'ja'
+    ? '現在、講演予定はありません。'
+    : 'No upcoming talks.';
+
+  return `<section class="section">
+    <div class="section-head">
+      <h2>${title}</h2>
+      <a href="#talks">${t('more')}</a>
+    </div>
+    ${upcoming.length
+      ? upcoming.map(x => entry(x,'talks')).join('')
+      : `<p class="empty">${empty}</p>`}
+    </section>`
+    + section(t('recentT'),'talks',recent);
+}
+function render(){if(!db)return;document.documentElement.lang=lang;document.querySelector('#language').textContent=lang==='ja'?'English':'日本語';const r=route();document.querySelector('#nav').innerHTML=['home','members','publications','talks'].map(k=>`<a href="#${k}" class="${r===k||(k==='members'&&r.startsWith('member/'))?'active':''}">${t(k)}</a>`).join('');let html;if(r==='home'){html=`<section class="hero"><div class="eyebrow">RESEARCH · AI4S</div><h1>${esc(local(db.site.title))}</h1><p>${esc(local(db.site.description))}</p></section>${newsSection()}<h2>${t('members')}</h2>${tiles()}${section(t('recentP'),'publications',sorted(db.publications).slice(0,5))}${homeTalkSections()}`}else if(r==='members'){html=`<h1>${t('members')}</h1>${tiles()}`}else if(r.startsWith('member/')){const m=db.members.find(x=>x.id===r.slice(7));html=m?`<a href="#members">← ${t('back')}</a><div class="profile-photo">${photo(m)}</div><h1>${esc(local(m.name))}</h1><p class="meta">${esc(local(m.affiliation))}</p><p class="profile">${esc(local(m.bio))}</p>${link(m.url,t('profile'))}<section id="member-markdown" class="member-markdown" hidden></section><h2>${t('publications')}</h2>${entries(db.publications.filter(x=>x.members.includes(m.id)),'publications')}<h2>${t('talks')}</h2>${entries(db.talks.filter(x=>x.members.includes(m.id)),'talks')}`:`<p>${t('empty')}</p>`}else if(r.startsWith('announcement/')){const a=announcementFor(r);html=a?`<a href="#home">← ${t('home')}</a><h1>${esc(local(a.title))}</h1><p class="meta">${esc(a.date||'')}</p><section id="announcement-markdown" class="member-markdown" hidden></section>${link(a.url,lang==='ja'?'外部リンク':'External link')}`:`<a href="#home">← ${t('home')}</a><p>${lang==='ja'?'掲載中のお知らせはありません。':'This announcement is not currently available.'}</p>`}else if(['publications','talks'].includes(r)){html=listing(r)}else{html=`<a href="#home">${t('home')}</a>`}document.querySelector('#main').innerHTML=html;if(r.startsWith('member/')){const m=db.members.find(x=>x.id===r.slice(7));if(m)loadMemberMarkdown(m.id,lang,document.querySelector('#member-markdown'));}if(r.startsWith('announcement/')){const a=announcementFor(r);if(a)loadAnnouncementMarkdown(newsPath(a),lang,document.querySelector('#announcement-markdown'));}if(['publications','talks'].includes(r)){const update=()=>{const y=document.querySelector('#year').value,p=document.querySelector('#person').value;document.querySelector('#results').innerHTML=entries(db[r].filter(x=>(!y||x.date.startsWith(y))&&(!p||x.members.includes(p))),r)};document.querySelector('#year').onchange=update;document.querySelector('#person').onchange=update}}
 document.querySelector('#language').onclick=()=>{lang=lang==='ja'?'en':'ja';const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);render()};window.addEventListener('hashchange',render);Promise.all(['site','members','publications','talks','news'].map(async k=>{
  const path=`data/${k}.json`;
  try {const res=await fetch(path,{cache:'no-store'});if(k==='news'&&res.status===404)return [k,[]];if(!res.ok)throw Error(`HTTP ${res.status}`);const value=await res.json();if(k==='news'&&!Array.isArray(value))throw Error('Expected JSON array');return [k,value];}
