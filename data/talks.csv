@@ -1,7 +1,7 @@
 ﻿date,title,members,speakers,venue,url,slides,video,title_ja,title_en,venue_ja,venue_en
-2026/10/22,CEPC2026,nojiri,nojiri,Shanhai,https://indico.ihep.ac.cn/event/28911/,https://indico.ihep.ac.cn/event/28911/contributions/231481/attachments/107706/146253/Shanhai2026.pdf,,Progress toward implementation of Agentic AI,Progress toward implementaion of Agentic AI,Shanhai,Shanhai
-2026/11/24,ARiSE startup meeting ,nojiri,nojiri,理研東京,,https://www.dropbox.com/scl/fi/p2j2y2wrks9neyrsaiw50/11-24.pdf?rlkey=6dgurghdd484o47isuruzw7a6&dl=0,,AIエージェントと大規模実験の融合,unfication of AI agent and big experiment ,理研東京,Riken Tokyo 
-2027/3/8,第3回 学術変革「地下稀事象」若手研究会,nojiri ,nojiri,東邦大学習志野キャンパス,https://www.lowbg.org/ugrp/workshop/yr2026/index.html,,,"AI for science, where we stand","AI for science, where we stand",東邦大学 習志野キャンパス,"Toho U, Chiba "
-2027/4/5~,Agentic AI Gigantic Ames ,nojiri,nojiri,"Barcelona, Spein  ",https://indico.cern.ch/event/1735622/,,,,,バルセロナ、スペイン,"Barcelona, Spein "
-2027/4/21~,KPS spring meeting ,nojiri,nojiri,"Daejeon, Korea",https://www.kps.or.kr/content/conference/meeting_future.php,,,,,"DCC, Daejeon",DCC Daejeon 
-2027/7/7~,ML4Phys,nojiri,nojiri ,"NCTS, Taipei ",,,,,,"NCTS, Taipei  ","NCTS, Taipei"
+2026-10-22,CEPC2026,nojiri,nojiri,Shanhai,https://indico.ihep.ac.cn/event/28911/,https://indico.ihep.ac.cn/event/28911/contributions/231481/attachments/107706/146253/Shanhai2026.pdf,,Progress toward implementation of Agentic AI,Progress toward implementaion of Agentic AI,Shanhai,Shanhai
+2026-11-24,ARiSE startup meeting ,nojiri,nojiri,理研東京,,https://www.dropbox.com/scl/fi/p2j2y2wrks9neyrsaiw50/11-24.pdf?rlkey=6dgurghdd484o47isuruzw7a6&dl=0,,AIエージェントと大規模実験の融合,unfication of AI agent and big experiment ,理研東京,Riken Tokyo 
+2027-03-08,第3回 学術変革「地下稀事象」若手研究会,nojiri ,nojiri,東邦大学習志野キャンパス,https://www.lowbg.org/ugrp/workshop/yr2026/index.html,,,"AI for science, where we stand","AI for science, where we stand",東邦大学 習志野キャンパス,"Toho U, Chiba "
+2027-04-05,Agentic AI Gigantic Ames ,nojiri,nojiri,"Barcelona, Spein  ",https://indico.cern.ch/event/1735622/,,,,,バルセロナ、スペイン,"Barcelona, Spein "
+2027-04-21,KPS spring meeting ,nojiri,nojiri,"Daejeon, Korea",https://www.kps.or.kr/content/conference/meeting_future.php,,,,,"DCC, Daejeon",DCC Daejeon 
+2027-07-07,ML4Phys,nojiri,nojiri ,"NCTS, Taipei ",,,,,,"NCTS, Taipei  ","NCTS, Taipei"
